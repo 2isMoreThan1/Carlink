@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Carlink</string>
+    <string name="cluster_destination">Destination</string>
+    <string name="open_files">Open Files</string>
+    <string name="files_unavailable">Files couldn’t open on this device.</string>
+    <!-- Shown in Settings → Apps → Default apps → Digital assistant app. Names Siri
+         explicitly so the entry is not mistaken for a Carlink-provided assistant. -->
+    <string name="assistant_service_label">Carlink (Siri via CarPlay)</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Descriptor for CarlinkRecognitionService.
+
+    Required only because RecognitionService's own manifest contract expects an
+    android.speech meta-data element; without it the service is not a well-formed
+    recognition service and VoiceInteractionServiceInfo's resolution of the
+    recognitionService named in voice_interaction_service.xml fails.
+
+    No settingsActivity is declared: Carlink performs no recognition of its own (Siri does
+    it on the phone), so there is nothing to configure.
+-->
+<recognition-service xmlns:android="http://schemas.android.com/apk/res/android" />

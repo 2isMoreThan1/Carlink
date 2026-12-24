@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Devices MainActivity declares itself a handler for.
+
+    This is what makes the app a *candidate* when the Auto Box attaches; it is also the
+    gate on the "Always open Carlink when Auto Box is connected" association, because the
+    platform only offers the checkbox for an activity that matches the attached device.
+    A device the app can talk to but does not declare here produces a permission prompt
+    that can never be made to stop — which is why UsbDeviceIdentityTest asserts that this
+    list and KnownDevices (protocol/MessageTypes.kt) stay in step.
+
+    Each id appears twice on purpose. UsbDevice.getDeviceClass() reports 0 for a composite
+    device that declares its class per-interface and 255 for a vendor-specific one, and
+    which of the two the CPC200 reports has varied across firmware. The unqualified entry
+    matches on VID/PID alone and covers both; the class-qualified entry is redundant with
+    it but harmless, and is kept as documentation of the descriptor actually observed.
+
+    If the "[USB_AUTH] Descriptor CHANGED" warning ever fires (see UsbAuthorization), the
+    ids it reports are the ones to add here — a box that enumerates under an id not listed
+    here cannot be matched against the saved default-handler association.
+-->
+<resources>
+    <!-- Carlinkit CPC200-CCPA Primary -->
+    <usb-device vendor-id="4884" product-id="5408" />
+    <usb-device vendor-id="4884" product-id="5408" class="255" subclass="255" protocol="255" />
+    <usb-device vendor-id="4884" product-id="5409" />
+    <usb-device vendor-id="4884" product-id="5409" class="255" subclass="255" protocol="255" />
+    <!-- CPC200-CCPA running the OCBM projection firmware -->
+    <usb-device vendor-id="4884" product-id="11520" />
+    <!-- Alternate device ID -->
+    <usb-device vendor-id="2276" product-id="448" />
+    <usb-device vendor-id="2276" product-id="448" class="255" subclass="255" protocol="255" />
+</resources>

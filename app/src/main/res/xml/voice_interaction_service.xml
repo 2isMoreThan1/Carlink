@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Descriptor for CarlinkVoiceInteractionService.
+
+    sessionService and recognitionService are both MANDATORY: VoiceInteractionServiceInfo
+    rejects the service outright ("No sessionService specified" / "No recognitionService
+    specified") if either is missing, and a rejected service never appears in the
+    "Digital assistant app" picker.
+
+    supportsAssist="true" is what makes AssistUtils.showSessionForActiveService() — the call
+    AAOS CarInputService.launchDefaultVoiceAssistantHandler() ends at — dispatch the
+    steering-wheel voice press to this session.
+
+    supportsLaunchVoiceAssistFromKeyguard is left at its default (false): there is no
+    keyguard on an automotive head unit, and claiming the capability would advertise a
+    behaviour that was never tested.
+-->
+<voice-interaction-service
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:recognitionService="com.carlink.voice.CarlinkRecognitionService"
+    android:sessionService="com.carlink.voice.CarlinkVoiceInteractionSessionService"
+    android:supportsAssist="true" />
